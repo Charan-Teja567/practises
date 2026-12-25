@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "TTD Pilgrim Autofill (Dynamic)",
+  "version": "7.0",
+  "description": "Dynamically fills TTD form for any number of pilgrims.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://ttdevasthanams.ap.gov.in/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TTD Pilgrim Autofill"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://ttdevasthanams.ap.gov.in/*"],
+      "js": ["page-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://ttdevasthanams.ap.gov.in/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
